@@ -6,7 +6,6 @@ Private to btx_lib_mail.cli: import the public names from `btx_lib_mail.cli`.
 from __future__ import annotations
 
 import rich_click as click
-from click.core import ParameterSource
 
 from .. import __init__conf__
 from ..behaviors import CANONICAL_GREETING, emit_greeting, noop_main, raise_intentional_failure
@@ -56,8 +55,8 @@ def _announce_traceback_choice(*, enabled: bool) -> None:
 def _no_subcommand_requested(ctx: click.Context) -> bool:
     """Return ``True`` when the invocation did not name a subcommand.
 
-    The CLI defaults to calling ``noop_main`` when no subcommand appears; this
-    gives a readable predicate to capture that intent.
+    The group prints its help when no subcommand appears; this gives a readable
+    predicate to capture that intent.
 
     Args:
         ctx: Click context describing the current CLI invocation.
@@ -66,23 +65,6 @@ def _no_subcommand_requested(ctx: click.Context) -> bool:
         ``True`` when no subcommand was invoked; ``False`` otherwise.
     """
     return ctx.invoked_subcommand is None
-
-
-def _traceback_option_requested(ctx: click.Context) -> bool:
-    """Return ``True`` when the user explicitly requested ``--traceback``.
-
-    Determines whether a no-command invocation should run the default
-    behaviour or display the help screen.
-
-    Args:
-        ctx: Click context associated with the current invocation.
-
-    Returns:
-        ``True`` when the user provided ``--traceback`` or ``--no-traceback``;
-        ``False`` when the default value is in effect.
-    """
-    source = ctx.get_parameter_source("traceback")
-    return source not in (ParameterSource.DEFAULT, None)
 
 
 def _show_help(ctx: click.Context) -> None:
@@ -117,8 +99,7 @@ def cli(ctx: click.Context, *, traceback: bool, json_output: bool, json_bare: bo
 
     Stores a `CliContext` in `ctx.obj` (keeping a transport an embedding caller put there) and
     mirrors the traceback choice into `lib_cli_exit_tools.config`. When invoked without a
-    subcommand and without explicitly setting the traceback flag, the command prints help instead
-    of executing the placeholder domain entry.
+    subcommand it prints help and exits 0, with or without `--traceback/--no-traceback`.
 
     Args:
         ctx: Click context initialised by Click.
@@ -139,17 +120,14 @@ def cli(ctx: click.Context, *, traceback: bool, json_output: bool, json_bare: bo
     _record_context(ctx, traceback=traceback, json_output=json_output, json_bare=json_bare)
     _announce_traceback_choice(enabled=traceback)
     if _no_subcommand_requested(ctx):
-        if _traceback_option_requested(ctx):
-            cli_main()
-        else:
-            _show_help(ctx)
+        _show_help(ctx)
 
 
 def cli_main() -> None:
     """Run the placeholder domain action.
 
-    Preserves the scaffold behaviour where the CLI performs the placeholder domain action when
-    users opt into execution (e.g. `--traceback` without subcommands). Delegates to `noop_main()`.
+    Part of the public `btx_lib_mail.cli` surface for embedding callers; the `cli` group itself
+    never calls it (without a subcommand it prints help). Delegates to `noop_main()`.
 
     Examples:
         >>> cli_main()  # returns None

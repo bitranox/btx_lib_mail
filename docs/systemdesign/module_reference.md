@@ -400,7 +400,8 @@ codes, traceback handling and JSON failure reports are identical.
 
 `CANONICAL_GREETING` (`"Hello World"`), `emit_greeting(*, stream=None)`,
 `raise_intentional_failure()` (always `RuntimeError("I should fail")`) and `noop_main()`:
-the placeholder paths the `hello`, `fail` and bare `--traceback` invocations exercise.
+the placeholder paths the `hello` and `fail` commands exercise; `noop_main` is a stub entry
+point the CLI itself never calls.
 
 **Location:** src/btx_lib_mail/behaviors.py
 

@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- `btx-lib-mail --traceback` and `btx-lib-mail --no-traceback` without a subcommand print the
+  help and exit `0`, like a bare `btx-lib-mail`. They used to run an empty placeholder that printed
+  nothing.
+
 - `notebooks/Quickstart.ipynb` installs the checkout it runs in, so CI's "Execute notebooks" job
   tests the commit under test. It used to install `git+https://github.com/...` every time, which is
   the pushed default branch, so a pull request's notebook run tested the code already there.

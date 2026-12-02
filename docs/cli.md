@@ -62,7 +62,9 @@ subcommand.
 | `--help`, `-h`               | Show help (also on every subcommand).                                                        |
 
 `--json` and `--json-bare` exclude each other (exit `2`). Without a subcommand the CLI prints
-its help and exits `0`; `--version`, `--help` and that help are plain text even with `--json`.
+its help and exits `0`, with or without `--traceback`/`--no-traceback`; `--version`, `--help`
+and that help are plain text even with `--json`. When both traceback flags are given, the last
+one wins.
 
 ### `send` Command Options
 

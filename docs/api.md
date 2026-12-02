@@ -92,9 +92,8 @@ crafting bespoke exceptions.
 
 #### `noop_main() -> None`
 
-Returns `None` immediately. The CLI uses this placeholder when the user opts in
-to running the domain stub (for example via `--traceback` without a
-subcommand), ensuring the scaffold remains predictable.
+Returns `None` immediately: a placeholder entry point for transports that expect a
+`main`. The `cli` group never calls it; without a subcommand it prints its help.
 
 #### `send(...) -> bool`
 
