@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.6.5] - 2026-12-02
+
 ### Fixed
 
 - `btx-lib-mail --traceback` and `btx-lib-mail --no-traceback` without a subcommand print the
