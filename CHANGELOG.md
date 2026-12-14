@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [4.6.6] - 2026-12-15
+
+### Docs
+
+- The `python-send-mail` skill: the recording-transport test example parses the recorded bytes
+  with `policy=policy.default` and reads the plain body with `get_body(("plain",)).get_content()`.
+  Under the default `compat32` policy a long subject comes back folded and a non-ASCII one as an
+  encoded word, so an equality assert fails on a correct mail.
+
 ## [4.6.5] - 2026-12-02
 
 ### Fixed

@@ -316,7 +316,7 @@ starttls_verify=True, timeout=10.0)`, with `from btx_lib_mail import DeliveryOpt
 SmtpCredentials`.
 
 ```python
-from email import message_from_bytes
+from email import message_from_bytes, policy
 from typing import IO
 
 from btx_lib_mail import DeliveryOptions, send
@@ -337,8 +337,18 @@ def test_alert_goes_to_oncall() -> None:
 
     host, recipient, raw = transport.sent[0]
     assert (host, recipient) == ("smtp.example.com", "oncall@example.com")
-    assert message_from_bytes(raw)["Subject"] == "disk full"
+    message = message_from_bytes(raw, policy=policy.default)
+    assert message["Subject"] == "disk full"
+    body = message.get_body(("plain",))
+    assert body is not None and body.get_content() == "90% used\r\n"
 ```
+
+**Parse the recorded bytes with `policy=policy.default`.** The default `compat32` policy returns a
+long subject still folded (`"...three times\r\n within the last hour"`) and a non-ASCII one as its
+encoded word (`"=?utf-8?q?Gr=C3=BC=C3=9Fe?="`), so an equality assert fails on a correct mail, and
+its `Message` has no `get_body`; `policy.default` returns both subjects exactly as passed to
+`send`. `get_content()` returns the text with CRLF line ends, ending in a line break even when the
+body did not: a `mail_body` of `"a\nb"` reads back as `"a\r\nb\r\n"`.
 
 Application code that wraps `send` should accept and forward a `transport` argument so its own
 tests can inject the recorder. The CLI takes one through its context:

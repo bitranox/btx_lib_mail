@@ -110,7 +110,7 @@ wheels = [
 
 [[package]]
 name = "btx-lib-mail"
-version = "4.6.5"
+version = "4.6.6"
 source = { editable = "." }
 dependencies = [
     { name = "lib-cli-exit-tools" },
