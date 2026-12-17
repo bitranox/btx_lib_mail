@@ -2,40 +2,15 @@
 
 ## On session start
 
-- Read the following files (path set by the working environment, not part of this
-  repository) and keep their guidance in working memory:
-  - core_programming_solid.md
-  - bash_clean_code.md
-  - bash_small_functions.md
-  - python_solid_architecture_enforcer.md
-  - python_clean_code.md
-  - python_small_functions_style.md
-  - python_structure_template.md
-  - self_documenting.md
-  - self_documenting_template.md
-  - python_jupyter_notebooks.md
-  - python_testing.md
+Load the bitranox skills the work calls for:
 
-always apply those Rules :
-
-- core_programming_solid.md
-
-when writing or refactoring Bash scripts, apply those Rules :
-
-- core_programming_solid.md
-- use skill `bitranox:coding-bash-clean-architecture`
-- bash_clean_code.md
-- bash_small_functions.md
-- use skill `bitranox:coding-bash-reference` when in doubt of bash syntax
-
-when writing or refactoring Python scripts, apply those Rules :
-- core_programming_solid.md
-- python_solid_architecture_enforcer.md
-- use skill `bitranox:coding-python-clean-architecture`
-- python_clean_code.md
-- python_small_functions_style.md
-- use skill `bitranox:coding-python-use-modern-libraries`
-- python_structure_template.md
+- always: `bitranox:coding-clean-architecture`
+- Python: `bitranox:coding-python-clean-architecture` (house rules in its section "Code inside a
+  module"), `bitranox:coding-python-use-modern-libraries`, `bitranox:coding-python-data-architecture`
+- Bash: `bitranox:coding-bash-clean-architecture`; `bitranox:coding-bash-reference` when in doubt
+  of syntax
+- Tests: `bitranox:process-test-design`; size targets: `bitranox:coding-refactoring`
+- Docs and comments: `bitranox:docs-write-architecture`
 
 ## Project Structure & Module Organization
 
@@ -60,7 +35,7 @@ current target list; see `DEVELOPMENT.md` for the everyday ones.
 
 
 ## Coding Style & Naming Conventions
-  - apply python_clean_code.md
+  - follow the house rules in `bitranox:coding-python-clean-architecture` (section "Code inside a module")
 
 
 ## Commit & Pull Request Guidelines
@@ -107,7 +82,7 @@ You are a **senior software developer specializing in code documentation and sys
 * [ ] For every feature, function, configuration, dataclass, and constant:
 
   * [ ] Verify alignment with `docs/systemdesign/*`.
-  * [ ] Document it in `docs/systemdesign/module_reference.md` using the template in `systemprompts/self_documenting.md`.
+  * [ ] Document it in `docs/systemdesign/module_reference.md` following `bitranox:docs-write-architecture`.
   * [ ] Ensure consistent terminology and style with system docs.
 
 ---
